@@ -23,8 +23,17 @@
 <input type="radio" name="algo" id="a2" value="rec"><label for="a2">Rekursif</label>
 <input type="radio" name="algo" id="a3" value="both" checked><label for="a3">Keduanya</label>
 </div>
-<label>Dataset Kaggle</label>
-<p class="note" id="dsinfo" role="status" aria-live="polite">Memuat archive/FIFA22_official_data.csv…</p>
+<label for="dsver">Dataset Kaggle · edisi FIFA</label>
+<select id="dsver" aria-describedby="dsinfo">
+<option value="archive/FIFA17_official_data.csv">FIFA 17</option>
+<option value="archive/FIFA18_official_data.csv">FIFA 18</option>
+<option value="archive/FIFA19_official_data.csv">FIFA 19</option>
+<option value="archive/FIFA20_official_data.csv">FIFA 20</option>
+<option value="archive/FIFA21_official_data.csv">FIFA 21</option>
+<option value="archive/FIFA22_official_data.csv" selected>FIFA 22</option>
+<option value="archive/FIFA23_official_data.csv">FIFA 23</option>
+</select>
+<p class="note" id="dsinfo" role="status" aria-live="polite">Memuat dataset FIFA 22…</p>
 <div id="grpwrap" hidden><label for="grp">Kelompokkan pemain per</label><select id="grp"></select></div>
 <label for="scn">Skenario data</label>
 <select id="scn">

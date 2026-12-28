@@ -48,7 +48,7 @@ const cn=findCol(h,['nationality','nation','country','nationality_name'],['natio
 const co=findCol(h,['overall','ovr','overall_rating','overall rating'],['overall']);
 const players=[];
 for(let r=1;r<R.length;r++){const x=R[r];if(x.length<=cp)continue;let p=-1;
-for(const t of x[cp].split(/[,|\/;\s]+/)){p=posIdx(t);if(p>=0)break}
+for(const t of (x[cp]||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').split(/[,|\/;\s]+/)){p=posIdx(t);if(p>=0)break}
 if(p<0)continue;
 players.push({p,club:cc>=0?(x[cc]||'').trim():'',nat:cn>=0?(x[cn]||'').trim():'',ov:co>=0?parseFloat(x[co])||0:0})}
 if(!players.length)throw new Error('tidak ada baris dengan posisi yang dikenali di kolom "'+R[0][cp]+'".');
@@ -157,7 +157,7 @@ if(rr.length)t+=scn()==='best'?' Pada urutan identik, rekursif hanya menghitung 
 $('ana').textContent=t}
 
 const algo=()=>document.querySelector('input[name=algo]:checked').value;
-const busy=v=>['run','bench','shuffle','scn'].forEach(i=>$(i).disabled=v);
+const busy=v=>['run','bench','shuffle','scn','dsver'].forEach(i=>$(i).disabled=v);
 const tick=()=>new Promise(r=>setTimeout(r,0));
 const clampN=v=>Math.max(1,Math.min(2000,Math.round(v)||1));
 
@@ -181,20 +181,22 @@ syncScn();
 $('run').onclick=runOne;$('bench').onclick=runBench;
 $('shuffle').onclick=()=>{seed=Math.floor(Math.random()*1e6);runOne()};
 ['fa','fb'].forEach(i=>$(i).onchange=runOne);
-$('grp').onchange=()=>{buildGroups();buildOptions();pickDefaults();$('dsinfo').textContent=`${DS.name}: ${DS.players.length.toLocaleString('id-ID')} pemain; ${DS.groups.size} kelompok siap dipilih.`;runOne()};
+$('grp').onchange=()=>{buildGroups();buildOptions();pickDefaults();$('dsinfo').textContent=`Dataset aktif: ${DS.name} · ${DS.players.length.toLocaleString('id-ID')} pemain · ${DS.groups.size} kelompok siap dipilih.`;runOne()};
 
-// CSV ini berada di folder archive sehingga ikut terbawa saat folder proyek di-deploy.
+// Semua edisi berada dalam archive; hanya edisi yang dipilih yang diambil.
 async function loadBundledDataset(){
- const name='archive/FIFA22_official_data.csv';
+ const name=$('dsver').value,label=$('dsver').selectedOptions[0].textContent;
+ busy(true);$('dsinfo').textContent=`Memuat dataset ${label}…`;await tick();
  try{
   const response=await fetch(name);
   if(!response.ok)throw new Error(`HTTP ${response.status}`);
   loadDataset(await response.text(),name);
-  $('dsinfo').textContent=`Dataset aktif: ${name} · ${DS.players.length.toLocaleString('id-ID')} pemain · diproses lokal di browser.`;
+  $('dsinfo').textContent=`Dataset aktif: ${label} · ${DS.players.length.toLocaleString('id-ID')} pemain · diproses lokal di browser.`;
  }catch(err){
   DS=null;buildOptions();$('grpwrap').hidden=true;
-  $('dsinfo').textContent=`Dataset gagal dimuat (${err.message}). Pastikan folder archive ikut ter-deploy dan aplikasi dibuka lewat server web; sementara ini data simulasi formasi tersedia.`;
+  $('dsinfo').textContent=`Dataset ${label} gagal dimuat (${err.message}). Pastikan folder archive ikut ter-deploy; data simulasi formasi masih tersedia.`;
  }
- runOne();
+ busy(false);runOne();
 }
+$('dsver').onchange=loadBundledDataset;
 loadBundledDataset();

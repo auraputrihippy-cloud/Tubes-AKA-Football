@@ -1,6 +1,10 @@
 # AKA Football Formation LCS Lab
 
-Aplikasi statis untuk membandingkan **Longest Common Subsequence (LCS)** secara iteratif dan rekursif bermemoisasi. Data pemain dibaca otomatis dari `archive/FIFA22_official_data.csv`; pengguna tidak perlu memilih atau mengunggah CSV.
+Aplikasi statis untuk membandingkan **Longest Common Subsequence (LCS)** secara iteratif dan rekursif bermemoisasi. Data pemain dimuat otomatis dari salah satu CSV di folder `archive`. Pengguna dapat memilih edisi FIFA 17 sampai FIFA 23 dari halaman; tidak perlu mengunggah CSV.
+
+🌐 **Website publik:** [akafootball.netlify.app](https://akafootball.netlify.app/)
+
+Buka tautan tersebut untuk memakai versi yang sudah dideploy. Pilih edisi FIFA 17–23 pada halaman. File edisi terpilih dimuat otomatis di browser dari folder `archive` yang ikut dipublikasikan bersama situs.
 
 ## Jalankan lokal
 
@@ -12,13 +16,13 @@ python3 -m http.server 8000
 
 Buka `http://localhost:8000`. Jangan membuka `index.html` sebagai `file://`, karena browser biasanya memblokir `fetch()` ke CSV lokal.
 
-## Deploy ke Netlify
+## Deploy dan perbarui situs Netlify
 
-Deploy seluruh isi folder proyek sebagai situs statis. Pastikan `archive/FIFA22_official_data.csv` ikut terunggah dan folder `archive` berada di root yang sama dengan `index.html`. Aplikasi mengambil CSV melalui URL relatif `archive/FIFA22_official_data.csv`, sehingga pemanggilan tetap bekerja di domain publik Netlify. Tidak perlu backend.
+Situs proyek ini sudah dideploy di [akafootball.netlify.app](https://akafootball.netlify.app/). Jika ada perubahan kode atau dataset, deploy ulang seluruh isi folder proyek sebagai situs statis. Pastikan semua tujuh CSV ikut terunggah dan folder `archive` berada di root yang sama dengan `index.html`. Aplikasi mengambil file yang dipilih melalui path relatif di folder `archive`, sehingga tetap bisa dimuat di domain publik Netlify tanpa backend.
 
 ## Cara menggunakan
 
-1. Tunggu status Dataset Kaggle berubah menjadi **Dataset aktif**. Jika gagal, periksa apakah folder `archive` ikut ter-deploy.
+1. Pilih edisi pada bagian **Dataset Kaggle · edisi FIFA**. Tunggu status berubah menjadi **Dataset aktif**. Jika gagal, periksa apakah file edisi itu ikut ter-deploy di folder `archive`.
 2. Pilih **Iteratif**, **Rekursif**, atau **Keduanya**.
 3. Pilih skenario: normal, terbaik rekursif (urutan identik), atau terburuk rekursif (tanpa posisi yang cocok).
 4. Pilih sumber Tim A dan Tim B. Sumber dapat berupa formasi simulasi atau kelompok dari CSV.
@@ -32,8 +36,9 @@ Deploy seluruh isi folder proyek sebagai situs statis. Pastikan `archive/FIFA22_
 - `index.html`: antarmuka dan kontrol algoritma.
 - `script.js`: parsing CSV, pembentukan urutan, algoritma LCS, benchmark, tabel, papan taktik, dan grafik.
 - `style.css`: tampilan responsif.
-- `archive/FIFA22_official_data.csv`: dataset bawaan yang dimuat otomatis.
-- `archive/FIFA17_official_data.csv` hingga `FIFA23_official_data.csv`: arsip dataset yang tersedia; versi aktif saat ini FIFA22.
+- `archive/FIFA17_official_data.csv` hingga `archive/FIFA23_official_data.csv`: tujuh edisi yang tersedia pada pemilih dataset.
+
+**Catatan dataset:** ketujuh file siap digunakan, tetapi aplikasi memuat hanya edisi yang dipilih. Saat pertama dibuka, pilihan awal adalah FIFA 22. Ketika pengguna mengganti edisi, aplikasi mengambil CSV edisi tersebut dan membangun ulang pilihan sumber Tim A/B. Cara ini mencegah browser membaca tujuh file besar sekaligus.
 
 ## Algoritma
 
